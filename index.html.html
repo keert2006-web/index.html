@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keerthana D. — Video Editor</title>
+<meta name="description" content="Portfolio of Keerthana D., video editor working in DaVinci Resolve, CapCut and Canva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#121214;--line:#26272b;--silver:#c4c7cc;--dim:#80848b;--white:#f4f4f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--silver);font:400 17px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--white);font-weight:400;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* nav */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{color:var(--white);text-decoration:none;font-weight:500;letter-spacing:.04em}
+.links{display:flex;gap:30px;list-style:none}
+.links a{text-decoration:none;font-size:15px;color:var(--silver);transition:color .2s}
+.links a:hover{color:var(--white)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:6px 12px;border-radius:3px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;background:radial-gradient(ellipse 70% 55% at 70% 40%,#17181b 0%,var(--bg) 70%)}
+.hero h1{font-size:clamp(52px,11vw,148px);line-height:.95;font-weight:300;letter-spacing:-.035em}
+.hero .role{margin-top:22px;font-size:clamp(18px,2.4vw,26px);color:var(--silver);letter-spacing:.14em;font-weight:300}
+.hero p.intro{margin-top:26px;max-width:52ch;color:var(--dim);font-size:18px}
+.cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 15px "Jost",sans-serif;letter-spacing:.06em;text-decoration:none;padding:14px 30px;border:1px solid var(--silver);color:var(--white);background:transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--white);color:#000;border-color:var(--white)}
+.btn.solid{background:var(--white);color:#000;border-color:var(--white)}
+.btn.solid:hover{background:transparent;color:var(--white)}
+.reveal{opacity:0;transform:translateY(16px);animation:in .9s .15s forwards cubic-bezier(.2,.7,.2,1)}
+.reveal.d2{animation-delay:.3s}.reveal.d3{animation-delay:.45s}.reveal.d4{animation-delay:.6s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* sections */
+section.s{padding:112px 0 8px}
+.eyebrow{color:var(--dim);font-size:14px;letter-spacing:.2em;margin-bottom:14px}
+.s h2{font-size:clamp(32px,5vw,56px);font-weight:300;line-height:1.1;margin-bottom:28px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about p{max-width:52ch}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--dim)}
+.facts span:last-child{color:var(--white);text-align:right}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.skills div{background:var(--bg);padding:30px 26px;color:var(--white);transition:background .3s}
+.skills div:hover{background:var(--panel)}
+
+/* software cards */
+.soft{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.soft button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);padding:34px 30px 30px;background:var(--panel);transition:border-color .3s,transform .3s;display:flex;flex-direction:column;gap:6px}
+.soft button:hover,.soft button:focus-visible{border-color:var(--silver);transform:translateY(-4px)}
+.soft strong{font-size:26px;font-weight:400;color:var(--white)}
+.soft small{color:var(--dim);font-size:15px}
+.soft em{font-style:normal;margin-top:22px;font-size:14px;letter-spacing:.1em;color:var(--silver)}
+
+/* work */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.tab{font:500 15px "Jost",sans-serif;letter-spacing:.05em;padding:12px 26px;border:1px solid var(--line);background:transparent;color:var(--silver);cursor:pointer;transition:all .25s}
+.tab:hover{border-color:var(--silver);color:var(--white)}
+.tab[aria-selected="true"]{background:var(--white);color:#000;border-color:var(--white)}
+.tab span{opacity:.6;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px}
+.card{background:var(--panel);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--silver);transform:translateY(-5px)}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#17181b;cursor:pointer;overflow:hidden}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.85)}
+.card:hover .thumb img{transform:scale(1.05);filter:brightness(1)}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px;letter-spacing:.12em;padding-bottom:70px}
+.play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1.5px solid var(--white);background:rgba(0,0,0,.5);backdrop-filter:blur(3px);transition:transform .3s,background .3s}
+.play::after{content:"";position:absolute;left:27px;top:21px;border-left:19px solid var(--white);border-top:12px solid transparent;border-bottom:12px solid transparent;transition:border-color .3s}
+.card:hover .play{transform:scale(1.1);background:var(--white)}
+.card:hover .play::after{border-left-color:#000}
+.cap{padding:20px 22px 22px}
+.thumb.off{cursor:default}
+.thumb.off .play{opacity:.45}
+.cap .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.playbtn{flex:none;text-decoration:none;font:500 14px "Jost",sans-serif;letter-spacing:.08em;color:var(--white);border:1px solid var(--silver);padding:8px 20px;transition:background .25s,color .25s,border-color .25s}
+.playbtn:hover,.playbtn:focus-visible{background:var(--white);color:#000;border-color:var(--white)}
+.playbtn.off{color:var(--dim);border-color:var(--line);pointer-events:none}
+.cap h3{font-size:20px;line-height:1.3}
+.cap p{color:var(--dim);font-size:15px;margin-top:4px}
+.empty{color:var(--dim)}
+
+/* contact */
+.contact{max-width:620px}
+.contact ul{list-style:none;margin:24px 0 8px;border-top:1px solid var(--line)}
+.contact li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);gap:20px}
+.contact li span{color:var(--dim)}
+.contact a{color:var(--white);text-decoration:none;border-bottom:1px solid var(--dim)}
+.contact a:hover{border-color:var(--white)}
+.contact form{margin-top:30px;display:grid;gap:14px}
+.contact input,.contact textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--white);padding:14px 16px;font:inherit}
+.contact input:focus,.contact textarea:focus{border-color:var(--silver);outline:none}
+.contact textarea{min-height:130px;resize:vertical}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* modal */
+
+@media (max-width:820px){
+  .about{grid-template-columns:1fr;gap:40px}
+  .burger{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,10,11,.97);border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}
+  .links a{display:block;padding:16px 28px}
+  section.s{padding-top:84px}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#home">KEERTHANA D.</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <h1 class="reveal">Keerthana D.</h1>
+  <div class="role reveal d2">PROFESSIONAL VIDEO EDITOR</div>
+  <p class="intro reveal d3">I enjoy turning raw footage into clear, engaging stories. My focus is visual storytelling, thoughtful pacing and a creative, well-presented final result.</p>
+  <div class="cta reveal d4">
+    <a class="btn solid" href="#work">View My Work</a>
+    <a class="btn" href="#contact">Contact Me</a>
+  </div>
+</div></section>
+
+<section class="s" id="about"><div class="wrap">
+  <div class="eyebrow">ABOUT ME</div>
+  <div class="about">
+    <div>
+      <h2>A student editor with an eye for story.</h2>
+      <p>I am Keerthana D., a video editor and a third-year B.Sc Information Technology student. I am interested in visual storytelling and I am building my skills through hands-on editing projects. This portfolio shows a selection of my work.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Name</span><span>Keerthana D.</span></li>
+      <li><span>Role</span><span>Video Editor</span></li>
+      <li><span>Education</span><span>B.Sc Information Technology, 3rd Year</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="s" id="work"><div class="wrap">
+  <div class="eyebrow">MY WORK</div>
+  <h2>Selected video work</h2>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Software categories"></div>
+  <div class="grid" id="grid" role="tabpanel"></div>
+</div></section>
+
+<section class="s" id="skills"><div class="wrap">
+  <div class="eyebrow">MY EDITING SKILLS</div>
+  <h2>Skills I am developing</h2>
+  <div class="skills" id="skillList"></div>
+</div></section>
+
+<section class="s" id="software"><div class="wrap">
+  <div class="eyebrow">SOFTWARE I USE</div>
+  <h2>Tools behind my edits</h2>
+  <div class="soft" id="softList"></div>
+</div></section>
+
+<section class="s" id="contact"><div class="wrap contact">
+  <div class="eyebrow">CONTACT ME</div>
+  <h2>Let's work together</h2>
+  <p>For editing work or opportunities, get in touch using the details below.</p>
+  <ul id="contactList"></ul>
+  <form id="mailForm" hidden>
+    <input id="cName" placeholder="Your name" required aria-label="Your name">
+    <textarea id="cMsg" placeholder="Your message" required aria-label="Your message"></textarea>
+    <button class="btn solid" type="submit">Send Message</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Keerthana D.</span><span>Video Editor</span></div></footer>
+
+<script>
+/* ================= EDIT HERE =================
+   title : leave "" to use the real YouTube title automatically (YouTube only).
+           For Google Drive videos, type your own title.
+   Each card opens its link in a new tab. A card with url:"" shows "Link soon" until you add the link.
+   To add a video: { soft:"capcut", title:"My title", url:"https://..." }  (soft = davinci, capcut or canva). */
+const CONTACT = { email:"", phone:"", instagram:"", linkedin:"" };   // fill what you want to show
+
+const SOFTWARE = [
+  { id:"davinci", name:"DaVinci Resolve", note:"Video editing software" },
+  { id:"capcut",  name:"CapCut",          note:"Video editing software" },
+  { id:"canva",   name:"Canva",           note:"Design and video software" }
+];
+const PROJECTS = [
+  { soft:"davinci", title:"", url:"https://res.cloudinary.com/z562ehuj/video/upload/v1796562437/Android_Basics_Episode_31_Kotlin_Android_Studio_Jetpack_Compose_RD_National_College_Erode_1080p.mp4" },
+  { soft:"davinci", title:"", url:"https://res.cloudinary.com/z562ehuj/video/upload/v1796562379/Apple_App_Development_Episode_21_Swift_Basics_XCode_SwiftUI_1080p.mp4" },
+  { soft:"capcut",  title:"", url:"https://res.cloudinary.com/z562ehuj/video/upload/v1796562516/Keerthana_web_ui-ux_26.mp4" },
+  { soft:"capcut",  title:"", url:"https://res.cloudinary.com/z562ehuj/video/upload/v1796562618/sample.mp4" },
+  { soft:"canva",   title:"", url:"https://res.cloudinary.com/z562ehuj/video/upload/v1796562457/ICECREAM_DESIGN.mp4" }
+];
+const SKILLS = ["Video Editing","Basic Color Correction","Transitions and Effects","Typography and Text Animation","Creative Visual Presentation","Audio and Video Synchronization"];
+/* ============================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parse(url){
+  let m;
+  if((m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))) return {type:"yt",id:m[1]};
+  if((m=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/))) return {type:"drive",id:m[1]};
+  if(/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) return {type:"video",src:url};
+  return {type:"other"};
+}
+const embed = p => p.type==="yt"
+  ? "https://www.youtube.com/embed/"+p.id+"?autoplay=1&rel=0&playsinline=1&enablejsapi=1"+(location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):"")
+  : "https://drive.google.com/file/d/"+p.id+"/preview";
+
+let current = "davinci";
+const swName = id => SOFTWARE.find(s=>s.id===id).name;
+const titleOf = p => p.title || p._auto || (swName(p.soft)+" edit");
+
+/* skills + software cards */
+$("skillList").innerHTML = SKILLS.map(s=>`<div>${esc(s)}</div>`).join("");
+$("softList").innerHTML = SOFTWARE.map(s=>`<button data-go="${s.id}"><strong>${s.name}</strong><small>${esc(s.note)}</small><em>VIEW WORK</em></button>`).join("");
+$("tabs").innerHTML = SOFTWARE.map(s=>`<button class="tab" role="tab" data-tab="${s.id}">${s.name}</button>`).join("");
+
+function setTab(id, scroll){
+  current=id;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===id));
+  renderGrid();
+  if(scroll) $("work").scrollIntoView();
+}
+function thumb(p, box){
+  const d=p._parsed;
+  const ph=()=>{ if(!box.querySelector(".ph")) box.insertAdjacentHTML("afterbegin",`<div class="ph">${esc(swName(p.soft).toUpperCase())}</div>`); };
+  if(d.type==="yt"){
+    const q=["maxresdefault","hqdefault","mqdefault"]; let n=0;
+    const i=new Image(); i.alt="";
+    const next=()=>{ if(++n<q.length) i.src="https://i.ytimg.com/vi/"+d.id+"/"+q[n]+".jpg"; else {i.remove();ph();} };
+    i.onerror=next; i.onload=()=>{ if(i.naturalWidth<=120) next(); };
+    i.src="https://i.ytimg.com/vi/"+d.id+"/"+q[0]+".jpg"; box.prepend(i);
+  } else if(d.type==="drive"){
+    ph();
+    const i=new Image(); i.alt="";
+    i.onload=()=>{ if(i.naturalWidth>120){ box.querySelector(".ph")?.remove(); box.prepend(i); } };
+    i.src="https://drive.google.com/thumbnail?id="+d.id+"&sz=w1280";
+  } else if(d.type==="video"){
+    ph();
+    const useVideo=()=>{
+      const v=document.createElement("video");
+      v.muted=true; v.playsInline=true; v.preload="metadata"; v.tabIndex=-1; v.setAttribute("aria-hidden","true");
+      v.onloadeddata=()=>box.querySelector(".ph")?.remove();
+      v.src=d.src+"#t=0.5"; box.prepend(v);
+    };
+    const i=new Image(); i.alt="";
+    i.onload=()=>{ if(i.naturalWidth>120){ box.querySelector(".ph")?.remove(); box.prepend(i); } else useVideo(); };
+    i.onerror=useVideo;
+    i.src=d.src.replace("/video/upload/","/video/upload/so_1,w_960,h_540,c_fill/").replace(/\.[a-z0-9]+(\?.*)?$/i,".jpg");
+  } else ph();
+}
+function renderGrid(){
+  const g=$("grid"); g.innerHTML="";
+  const list=PROJECTS.filter(p=>p.soft===current);
+  if(!list.length){ g.innerHTML='<p class="empty">No videos in this category yet.</p>'; return; }
+  list.forEach(p=>{
+    const c=document.createElement("article"); c.className="card";
+    const link=(p.url||"").trim();
+    const live=/^https?:\/\//i.test(link);
+    const t=esc(titleOf(p));
+    c.innerHTML=(live
+      ? `<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${t} (opens in a new tab)"><span class="play"></span></a>`
+      : `<div class="thumb off" aria-label="Video link not added yet"><span class="play"></span></div>`)
+      + `<div class="cap"><div class="row"><div><h3>${t}</h3><p>${esc(swName(p.soft))}</p></div>`
+      + (live ? `<a class="playbtn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Play</a>` : `<span class="playbtn off" aria-disabled="true">Link soon</span>`)
+      + `</div></div>`;
+    const b=c.querySelector(".thumb"); thumb(p,b);
+    p._h3=c.querySelector("h3"); g.appendChild(c);
+  });
+}
+
+/* real YouTube titles (only when title is left empty) */
+PROJECTS.forEach(p=>{
+  p._parsed=parse(p.url);
+  if(!p.title && p._parsed.type==="yt"){
+    fetch("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+p._parsed.id))
+      .then(r=>r.json()).then(j=>{ if(j.error&&!j.title) p._unavailable=true; if(j.title){ p._auto=j.title; if(p._h3&&p._h3.isConnected) {p._h3.textContent=j.title;} else renderGrid(); } }).catch(()=>{});
+  }
+});
+
+/* nav, tabs */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"), g=e.target.closest("[data-go]");
+  if(t) setTab(t.dataset.tab,false);
+  if(g) setTab(g.dataset.go,true);
+  if(e.target.closest("#links a")){ $("links").classList.remove("open"); $("burger").setAttribute("aria-expanded","false"); }
+});
+$("burger").onclick=()=>{ const o=$("links").classList.toggle("open"); $("burger").setAttribute("aria-expanded",o); };
+addEventListener("scroll",()=>$("top").classList.toggle("solid",scrollY>40),{passive:true});
+
+/* contact */
+const rows=[["Email",CONTACT.email&&`<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`],
+  ["Phone",CONTACT.phone&&`<a href="tel:${esc(CONTACT.phone)}">${esc(CONTACT.phone)}</a>`],
+  ["Instagram",CONTACT.instagram&&`<a href="${esc(CONTACT.instagram)}" target="_blank" rel="noopener">Open profile</a>`],
+  ["LinkedIn",CONTACT.linkedin&&`<a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">Open profile</a>`]].filter(r=>r[1]);
+$("contactList").innerHTML = rows.length ? rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join("") : '<li><span>Details</span><span>Available on request</span></li>';
+if(CONTACT.email){
+  $("mailForm").hidden=false;
+  $("mailForm").onsubmit=e=>{ e.preventDefault();
+    location.href="mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Portfolio enquiry from "+$("cName").value)+"&body="+encodeURIComponent($("cMsg").value); };
+}
+$("yr").textContent=new Date().getFullYear();
+setTab("davinci",false);
+</script>
+</body>
+</html>
